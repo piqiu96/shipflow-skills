@@ -1,0 +1,28 @@
+schema_version: 1
+project: my-personal-agent
+preset: single-agent
+
+topology:
+  mode: single-repo
+
+docs:
+  spec: docs/spec.md
+  delivery_mode: work-state
+  redlines:
+    - docs/redlines.md
+
+ui:
+  enabled: true                # 纯脚本/CLI 阶段改为 false，自动跳过浏览器走查
+  dir: ui/
+  sample_page: null
+  proto_strategy: none
+
+evals:
+  enabled: true
+  dir: evals/
+
+commands:
+  test_unit: pytest tests/
+  test_eval: pytest evals/ -m smoke
+  lint: ruff check src tests
+  dev_up: uv run python -m app.ui

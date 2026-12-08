@@ -1,0 +1,28 @@
+schema_version: 1
+project: my-web-app
+preset: single-web
+
+topology:
+  mode: single-repo
+
+docs:
+  spec: docs/spec.md
+  delivery_mode: work-state
+  redlines:
+    - docs/redlines.md
+
+ui:
+  enabled: true
+  dir: web/
+  sample_page: web/src/pages/DashboardPage.vue
+  shared_components: web/src/shared/ui/
+  proto_strategy: none
+
+evals:
+  enabled: false
+
+commands:
+  test_unit: pytest server/tests && npm --prefix web test
+  test_e2e: npx playwright test
+  lint: ruff check server && npm --prefix web run lint
+  dev_up: ./scripts/dev.sh

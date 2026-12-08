@@ -1,0 +1,34 @@
+schema_version: 1
+project: my-multi-repo-platform
+preset: multi-repo
+
+topology:
+  mode: multi-repo
+  repo_map: config/repository-map.yaml
+  contract_map: config/contract-map.yaml
+
+docs:
+  product: docs/product/modules/
+  specs: docs/engineering/specs/
+  standards: docs/standards/
+  delivery: delivery/active/
+  delivery_mode: chg
+  redlines:
+    - docs/standards/coding/code-quality.md
+    - docs/standards/frontend/README.md
+    - docs/contracts/compatibility-policy.md
+    - docs/engineering/architecture/system-architecture.md
+
+ui:
+  enabled: true
+  dir: ../app-cloud/web/
+  shared_components: ../app-cloud/web/src/shared/ui/
+  proto_strategy: retire-on-launch
+  proto_dir: ../app-cloud/web/example/proto/
+
+evals:
+  enabled: false
+
+commands:
+  doc_check: python3 scripts/docs/check.py
+  worktree_cleanup: python3 scripts/wt.py chg remove {chg_id}
